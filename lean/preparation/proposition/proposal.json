@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(D\\subseteq\\mathbb{Z}\\) be a decomposable set with \\(|D|=15\\).",
+      "id": "integer-set-cardinality",
+      "lean_fragment": "∀ D : Finset ℤ, aryabhataDecomposable D → D.card = 15",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Decomposability means every \\(x\\in D\\) can be written as \\(x=y+w\\) with \\(y,w\\in D\\). The two summands may coincide.",
+      "id": "decomposability",
+      "lean_fragment": "D.Nonempty ∧ ∀ x ∈ D, ∃ y ∈ D, ∃ w ∈ D, x = y + w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(z(D)\\) for the least cardinality of a nonempty subset of \\(D\\) whose elements sum to zero, with \\(z(D)=|D|+1\\) if there is no such subset.",
+      "id": "least-nonempty-zero-sum-size",
+      "lean_fragment": "exact insert (D.card + 1) ((D.powerset.filter\n    (fun T => T.Nonempty ∧ (∑ x ∈ T, x) = 0)).image Finset.card)\n\n/-- The least size of a nonempty zero-sum subset, with fallback `D.card + 1`. -/\nnoncomputable def aryabhataZeroSumNumber {G : Type*} [AddCommMonoid G] (D : Finset G) : ℕ :=\n  (aryabhataZeroSumSizes D).min' (Finset.insert_nonempty _ _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must \\(z(D)\\leq 7\\)?",
+      "id": "inclusive-seven-bound",
+      "lean_fragment": "aryabhataZeroSumNumber D ≤ 7",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df4b9f6034eb1908a83e3db6800ccae0f77e01dd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition formalizes the full question using the least size of a nonempty zero-sum subset.",
+      "credit": "Taras Banakh and Alex Ravsky wrote the cited paper and restated the question as Problem 6 in arXiv:1903.03577v3, §1, p. 2. Aryabhata reposted the question on Mathematics Stack Exchange, question 2418, revision 2 of 14 August 2010 UTC, and mentioned an unidentified earlier source. Trinity College Dublin's Problem Corner reproduced it in Set 15, p. 1, question 2, dated 18 July 2012. The first proposer and year of proposal remain unverified. TrureTuring contributors formalized the counterexample.",
+      "motivation": "For fifteen distinct integers, does decomposability force a zero-sum subset with at most seven elements?",
+      "statement": "Let \\(D\\subseteq\\mathbb{Z}\\) be a decomposable set with \\(|D|=15\\). Write \\(z(D)\\) for the least cardinality of a nonempty subset of \\(D\\) whose elements sum to zero, with \\(z(D)=|D|+1\\) if there is no such subset. Must \\(z(D)\\leq 7\\)? Equivalently, must there exist a nonempty \\(T\\subseteq D\\) with \\(|T|\\leq 7\\) and \\(\\sum_{x\\in T}x=0\\)?",
+      "title": "Aryabhata’s zero-sum bound for fifteen integers"
+    },
+    "zh": {
+      "contribution": "Lean 命题用非空零和子集的最小基数形式化了第 6 题的完整范围。",
+      "credit": "Taras Banakh 与 Alex Ravsky 在论文 arXiv:1903.03577v3 第 1 节第 2 页将此问列为第 6 题。Aryabhata 于 2010 年在 Mathematics Stack Exchange 第 2418 题转载此问，并提及一处未识别的更早来源。第 2 版发布于 2010 年 8 月 14 日（UTC）。都柏林三一学院题单 Set 15 第 1 页第 2 题于 2012 年 7 月 18 日重印此问。首次提出者及年份待考。TrureTuring 贡献者形式化了反例。",
+      "motivation": "十五个互异整数构成的集合若可分解，是否必有至多七个元素的非空零和子集？",
+      "statement": "设 \\(D\\subseteq\\mathbb{Z}\\) 是一个可分解集，且 \\(|D|=15\\)。记 \\(z(D)\\) 为 \\(D\\) 的非空零和子集的最小基数。若不存在这样的子集，约定 \\(z(D)=|D|+1\\)。是否必有 \\(z(D)\\leq 7\\)？等价地，是否必有非空子集 \\(T\\subseteq D\\)，满足 \\(|T|\\leq 7\\) 且 \\(\\sum_{x\\in T}x=0\\)？",
+      "title": "Aryabhata 的十五元整数集零和界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100802-2484-AryabhataFifteenIntegerZeroSumBound",
+  "review_scope": {
+    "boundary_cases": "An empty subset cannot witness the bound. With no nonempty zero-sum subset, z(D) is 16. If 0 belongs to D, the singleton {0} gives z(D) = 1. Size seven is included.",
+    "correspondence": {
+      "conclusion": "The question is whether z(D) ≤ 7 for every set satisfying the hypotheses.",
+      "correspondence": "The four clauses cover the finite integer set, cardinality, decomposability, zero-sum number and bound. The MSE and Trinity College Dublin versions express the same bound directly using existence of a nonempty subset.",
+      "definitions": "Finset ℤ represents finite sets of distinct integers. The zero-sum number is the minimum size among nonempty zero-sum subsets, with the fallback |D| + 1.",
+      "hypotheses": "D is a nonempty finite set of integers of cardinality fifteen. Each element is the sum of two elements of D, with repetition of a summand allowed.",
+      "reviewer": "site-review-DaKEy70Xe24S9j1DXhAdFLCS-p1bvdcLEGJX2lUOh30",
+      "scope": "Problem 6 ranges over decomposable integer sets of cardinality exactly fifteen and asks whether z(D) is at most seven.",
+      "source_statement": "Taras Banakh and Alex Ravsky, arXiv:1903.03577v3, §1, printed and PDF p. 2, Problem 6. Decomposability is defined on p. 1 and z(D) on p. 2."
+    },
+    "dependencies": "The target uses Mathlib finite sets, finite sums, powersets and the minimum of a nonempty finset. The independent disproof uses the TrureTuring result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "D and its subsets contain integers. All cardinalities and the zero-sum number are natural numbers.",
+    "nonvacuity": "The previously checked TrureTuring construction A(8) is decomposable, has 15 distinct integers, and has z(D) = 11.",
+    "preparer": "site-publication-df4b9f6034eb1908a83e3db6800ccae0f77e01dd",
+    "reviewer": "site-review-DaKEy70Xe24S9j1DXhAdFLCS-p1bvdcLEGJX2lUOh30",
+    "source_sha256": "fbbc7b158f1dca35f5ea5d8d6b1b17bbc14ed3ccab5e7f8a319787c1381e6f3d",
+    "target_digest": "435e7c7275a5848fe3197fde0b410952aee5f0aef39e214245c5eebd6cab61f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taras Banakh",
+      "Alex Ravsky"
+    ],
+    "locator": "Banakh and Ravsky, arXiv:1903.03577v3, §1, printed and PDF p. 2, Problem 6. Decomposability is defined on p. 1 and z(D) on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Aryabhata reposted the question on Mathematics Stack Exchange in August 2010 and mentioned an unidentified earlier source. Revision 2 explicitly requires a nonempty subset. The Trinity College Dublin Problem Corner printed the same question as Set 15, Question 2, dated 18 July 2012. Taras Banakh and Alex Ravsky cite Aryabhata and formulate it as Problem 6. Lev, Nagy and Pach proved existence of a nonempty zero-sum subset without a size bound in 2021. TrureTuring contributors formalized a counterexample with least zero-sum size eleven. The first proposer and date of proposal remain unverified.",
+    "revision": "df4b9f6034eb1908a83e3db6800ccae0f77e01dd",
+    "sha256": "fbbc7b158f1dca35f5ea5d8d6b1b17bbc14ed3ccab5e7f8a319787c1381e6f3d"
+  },
+  "source_digest": "fbbc7b158f1dca35f5ea5d8d6b1b17bbc14ed3ccab5e7f8a319787c1381e6f3d",
+  "sources": {
+    "README.md": {
+      "sha256": "fbbc7b158f1dca35f5ea5d8d6b1b17bbc14ed3ccab5e7f8a319787c1381e6f3d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped BigOperators\n\n/-- A nonempty finite set in which every member is a sum of two members. -/\ndef aryabhataDecomposable {G : Type*} [Add G] (D : Finset G) : Prop :=\n  D.Nonempty ∧ ∀ x ∈ D, ∃ y ∈ D, ∃ w ∈ D, x = y + w\n\nprivate noncomputable def aryabhataZeroSumSizes {G : Type*} [AddCommMonoid G] (D : Finset G) :\n    Finset ℕ := by\n  classical\n  exact insert (D.card + 1) ((D.powerset.filter\n    (fun T => T.Nonempty ∧ (∑ x ∈ T, x) = 0)).image Finset.card)\n\n/-- The least size of a nonempty zero-sum subset, with fallback `D.card + 1`. -/\nnoncomputable def aryabhataZeroSumNumber {G : Type*} [AddCommMonoid G] (D : Finset G) : ℕ :=\n  (aryabhataZeroSumSizes D).min' (Finset.insert_nonempty _ _)\n\n/-- Banakh and Ravsky, Problem 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ D : Finset ℤ, aryabhataDecomposable D → D.card = 15 → aryabhataZeroSumNumber D ≤ 7\n",
+    "state": "preparing",
+    "target_digest": "435e7c7275a5848fe3197fde0b410952aee5f0aef39e214245c5eebd6cab61f3"
+  },
+  "target_id": "proposition"
+}
