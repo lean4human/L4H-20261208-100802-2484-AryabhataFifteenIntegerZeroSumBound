@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100802-2484-AryabhataFifteenIntegerZeroSumBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(D\\subseteq\\mathbb{Z}\\) be a decomposable set with \\(|D|=15\\). Write \\(z(D)\\) for the least cardinality of a nonempty subset of \\(D\\) whose elements sum to zero, with \\(z(D)=|D|+1\\) if there is no such subset. Must \\(z(D)\\leq 7\\)? Equivalently, must there exist a nonempty \\(T\\subseteq D\\) with \\(|T|\\leq 7\\) and \\(\\sum_{x\\in T}x=0\\)?",
+          "title": "Aryabhata’s zero-sum bound for fifteen integers",
+          "value": "This tests whether decomposability forces a zero-sum subset on fewer than half the elements at cardinality fifteen."
+        },
+        "zh": {
+          "statement": "设 \\(D\\subseteq\\mathbb{Z}\\) 是一个可分解集，且 \\(|D|=15\\)。记 \\(z(D)\\) 为 \\(D\\) 的非空零和子集的最小基数。若不存在这样的子集，约定 \\(z(D)=|D|+1\\)。是否必有 \\(z(D)\\leq 7\\)？等价地，是否必有非空子集 \\(T\\subseteq D\\)，满足 \\(|T|\\leq 7\\) 且 \\(\\sum_{x\\in T}x=0\\)？",
+          "title": "Aryabhata 的十五元整数集零和界问题",
+          "value": "这个问题检验十五元整数集的可分解性是否能保证存在一个元素个数少于全集一半的非空零和子集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aryabhata"
+        ],
+        "locator": "Banakh and Ravsky, arXiv:1903.03577v3, §1, printed and PDF p. 2, Problem 6. Decomposability is defined on p. 1 and z(D) on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Aryabhata reposted the question on Mathematics Stack Exchange in August 2010 and mentioned an unidentified earlier source. Revision 2 explicitly requires a nonempty subset. The Trinity College Dublin Problem Corner printed the same question as Set 15, Question 2, dated 18 July 2012. Taras Banakh and Alex Ravsky cite Aryabhata and formulate it as Problem 6. Lev, Nagy and Pach proved existence of a nonempty zero-sum subset without a size bound in 2021. TrureTuring contributors formalized a counterexample with least zero-sum size eleven.",
+        "revision": "eaea3da5babf3cd31ad8a8ce0a755923b1b43235",
+        "sha256": "b934445f86dd4909ed9331a5be7d79cc4e4ef1416abbc0a75694375e6e884316"
+      },
+      "state": "preparing",
+      "target_digest": "435e7c7275a5848fe3197fde0b410952aee5f0aef39e214245c5eebd6cab61f3"
+    }
+  }
 }
