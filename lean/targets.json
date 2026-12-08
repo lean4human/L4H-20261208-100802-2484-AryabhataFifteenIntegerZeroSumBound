@@ -24,6 +24,30 @@
           "value": "这个问题检验十五元整数集的可分解性是否能保证存在一个元素个数少于全集一半的非空零和子集。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty subset cannot witness the bound. With no nonempty zero-sum subset, z(D) is 16. If 0 belongs to D, the singleton {0} gives z(D) = 1. Size seven is included.",
+        "correspondence": {
+          "conclusion": "The question is whether z(D) ≤ 7 for every set satisfying the hypotheses.",
+          "correspondence": "The four clauses cover the finite integer set, cardinality, decomposability, zero-sum number and bound. The MSE and Trinity College Dublin versions express the same bound directly using existence of a nonempty subset.",
+          "definitions": "Finset ℤ represents finite sets of distinct integers. The zero-sum number is the minimum size among nonempty zero-sum subsets, with the fallback |D| + 1.",
+          "hypotheses": "D is a nonempty finite set of integers of cardinality fifteen. Each element is the sum of two elements of D, with repetition of a summand allowed.",
+          "reviewer": "site-review-DaKEy70Xe24S9j1DXhAdFLCS-p1bvdcLEGJX2lUOh30",
+          "scope": "Problem 6 ranges over decomposable integer sets of cardinality exactly fifteen and asks whether z(D) is at most seven.",
+          "source_statement": "Taras Banakh and Alex Ravsky, arXiv:1903.03577v3, §1, printed and PDF p. 2, Problem 6. Decomposability is defined on p. 1 and z(D) on p. 2."
+        },
+        "dependencies": "The target uses Mathlib finite sets, finite sums, powersets and the minimum of a nonempty finset. The independent disproof uses the TrureTuring result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "D and its subsets contain integers. All cardinalities and the zero-sum number are natural numbers.",
+        "evidence": {
+          "audit_sha256": "fdea0fd33bc7e59ff4d50fe1e6e984ca62f090a7ee5328c7dcb106337ec0451a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d8a067ed610a6d4568a6ba1d860985608ae03cfdd5a5bffff194482d9ef9999"
+        },
+        "nonvacuity": "The previously checked TrureTuring construction A(8) is decomposable, has 15 distinct integers, and has z(D) = 11.",
+        "preparer": "site-publication-df4b9f6034eb1908a83e3db6800ccae0f77e01dd",
+        "reviewer": "site-review-DaKEy70Xe24S9j1DXhAdFLCS-p1bvdcLEGJX2lUOh30",
+        "source_sha256": "fbbc7b158f1dca35f5ea5d8d6b1b17bbc14ed3ccab5e7f8a319787c1381e6f3d",
+        "target_digest": "435e7c7275a5848fe3197fde0b410952aee5f0aef39e214245c5eebd6cab61f3"
+      },
       "source": {
         "authors": [
           "Taras Banakh",
@@ -35,7 +59,7 @@
         "revision": "df4b9f6034eb1908a83e3db6800ccae0f77e01dd",
         "sha256": "fbbc7b158f1dca35f5ea5d8d6b1b17bbc14ed3ccab5e7f8a319787c1381e6f3d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "435e7c7275a5848fe3197fde0b410952aee5f0aef39e214245c5eebd6cab61f3"
     }
   }

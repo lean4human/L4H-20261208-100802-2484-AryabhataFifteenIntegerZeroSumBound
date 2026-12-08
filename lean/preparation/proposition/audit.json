@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cardinality is an equality and excludes the empty set.",
+      "clause": "integer-set-cardinality",
+      "conclusion": "Every such D is subject to the proposed bound.",
+      "definitions": "Finset ℤ gives a finite set of distinct integer elements and Finset.card counts them.",
+      "dependencies": "The target uses Mathlib finite sets, finite sums, powersets and the minimum of a nonempty finset. The independent disproof uses the TrureTuring result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The implication requires D.card = 15 and aryabhataDecomposable D.",
+      "nonvacuity": "The previously checked TrureTuring construction A(8) is decomposable, has 15 distinct integers, and has z(D) = 11.",
+      "quantifiers": "Universal quantification ranges over finite subsets D of the integers.",
+      "scope_and_credit": "Problem 6 ranges over decomposable integer sets of cardinality exactly fifteen and asks whether z(D) is at most seven. Taras Banakh and Alex Ravsky wrote the cited paper and restated the question as Problem 6 in arXiv:1903.03577v3, §1, p. 2. Aryabhata reposted the question on Mathematics Stack Exchange, question 2418, revision 2 of 14 August 2010 UTC, and mentioned an unidentified earlier source. Trinity College Dublin's Problem Corner reproduced it in Set 15, p. 1, question 2, dated 18 July 2012. The first proposer and year of proposal remain unverified. TrureTuring contributors formalized the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two summands may coincide, as confirmed in the 2010 thread.",
+      "clause": "decomposability",
+      "conclusion": "The antecedent is precisely decomposability for the source problem.",
+      "definitions": "The conjunction encodes ∅ ≠ D ⊆ D + D as defined on p. 1.",
+      "dependencies": "The target uses Mathlib finite sets, finite sums, powersets and the minimum of a nonempty finset. The independent disproof uses the TrureTuring result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "D.Nonempty and the two membership conditions are explicit.",
+      "nonvacuity": "The previously checked TrureTuring construction A(8) is decomposable, has 15 distinct integers, and has z(D) = 11.",
+      "quantifiers": "For each x in D there exist y and w in D with x = y + w.",
+      "scope_and_credit": "Problem 6 ranges over decomposable integer sets of cardinality exactly fifteen and asks whether z(D) is at most seven. Taras Banakh and Alex Ravsky wrote the cited paper and restated the question as Problem 6 in arXiv:1903.03577v3, §1, p. 2. Aryabhata reposted the question on Mathematics Stack Exchange, question 2418, revision 2 of 14 August 2010 UTC, and mentioned an unidentified earlier source. Trinity College Dublin's Problem Corner reproduced it in Set 15, p. 1, question 2, dated 18 July 2012. The first proposer and year of proposal remain unverified. TrureTuring contributors formalized the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inserted value D.card + 1 is larger than every subset size. If the filter is empty, the inserted value is the unique candidate.",
+      "clause": "least-nonempty-zero-sum-size",
+      "conclusion": "The minimum returns the smallest size when a nonempty zero-sum subset exists.",
+      "definitions": "The image of Finset.card records attainable sizes. The minimum of this image with the inserted fallback defines z(D).",
+      "dependencies": "The target uses Mathlib finite sets, finite sums, powersets and the minimum of a nonempty finset. The independent disproof uses the TrureTuring result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "All subsets are taken inside the same D.",
+      "nonvacuity": "The previously checked TrureTuring construction A(8) is decomposable, has 15 distinct integers, and has z(D) = 11.",
+      "quantifiers": "The powerset contains every finite subset of D. The filter keeps every nonempty subset with sum zero.",
+      "scope_and_credit": "Problem 6 ranges over decomposable integer sets of cardinality exactly fifteen and asks whether z(D) is at most seven. Taras Banakh and Alex Ravsky wrote the cited paper and restated the question as Problem 6 in arXiv:1903.03577v3, §1, p. 2. Aryabhata reposted the question on Mathematics Stack Exchange, question 2418, revision 2 of 14 August 2010 UTC, and mentioned an unidentified earlier source. Trinity College Dublin's Problem Corner reproduced it in Set 15, p. 1, question 2, dated 18 July 2012. The first proposer and year of proposal remain unverified. TrureTuring contributors formalized the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Seven is included. The fallback 16 violates the bound if there is no witness.",
+      "clause": "inclusive-seven-bound",
+      "conclusion": "The formal inequality matches the bound in Problem 6 and the equivalent nonempty-subset bound in the 2010 post.",
+      "definitions": "The left side is the natural-valued zero-sum number.",
+      "dependencies": "The target uses Mathlib finite sets, finite sums, powersets and the minimum of a nonempty finset. The independent disproof uses the TrureTuring result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The full antecedent is decomposability and cardinality fifteen.",
+      "nonvacuity": "The previously checked TrureTuring construction A(8) is decomposable, has 15 distinct integers, and has z(D) = 11.",
+      "quantifiers": "The proposed inequality applies to each qualifying D.",
+      "scope_and_credit": "Problem 6 ranges over decomposable integer sets of cardinality exactly fifteen and asks whether z(D) is at most seven. Taras Banakh and Alex Ravsky wrote the cited paper and restated the question as Problem 6 in arXiv:1903.03577v3, §1, p. 2. Aryabhata reposted the question on Mathematics Stack Exchange, question 2418, revision 2 of 14 August 2010 UTC, and mentioned an unidentified earlier source. Trinity College Dublin's Problem Corner reproduced it in Set 15, p. 1, question 2, dated 18 July 2012. The first proposer and year of proposal remain unverified. TrureTuring contributors formalized the counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d8a067ed610a6d4568a6ba1d860985608ae03cfdd5a5bffff194482d9ef9999",
+  "repository": "lean4human/L4H-20261208-100802-2484-AryabhataFifteenIntegerZeroSumBound",
+  "reviewer_operation": "site-review-DaKEy70Xe24S9j1DXhAdFLCS-p1bvdcLEGJX2lUOh30",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Taras Banakh and Alex Ravsky, arXiv:1903.03577v3, §1, printed and PDF p. 2, Problem 6. Decomposability is defined on p. 1 and z(D) on p. 2. Problem 6 ranges over decomposable integer sets of cardinality exactly fifteen and asks whether z(D) is at most seven. The clauses cover all hypotheses, the minimum and its fallback, and the inclusive bound. Taras Banakh and Alex Ravsky wrote the cited paper and restated the question as Problem 6 in arXiv:1903.03577v3, §1, p. 2. Aryabhata reposted the question on Mathematics Stack Exchange, question 2418, revision 2 of 14 August 2010 UTC, and mentioned an unidentified earlier source. Trinity College Dublin's Problem Corner reproduced it in Set 15, p. 1, question 2, dated 18 July 2012. The first proposer and year of proposal remain unverified. TrureTuring contributors formalized the counterexample.",
+  "source_digest": "fbbc7b158f1dca35f5ea5d8d6b1b17bbc14ed3ccab5e7f8a319787c1381e6f3d",
+  "target_id": "proposition"
+}
