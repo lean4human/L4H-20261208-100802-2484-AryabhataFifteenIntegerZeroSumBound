@@ -26,13 +26,14 @@
       },
       "source": {
         "authors": [
-          "Aryabhata"
+          "Taras Banakh",
+          "Alex Ravsky"
         ],
         "locator": "Banakh and Ravsky, arXiv:1903.03577v3, §1, printed and PDF p. 2, Problem 6. Decomposability is defined on p. 1 and z(D) on p. 2.",
         "path": "README.md",
-        "prior_credit": "Aryabhata reposted the question on Mathematics Stack Exchange in August 2010 and mentioned an unidentified earlier source. Revision 2 explicitly requires a nonempty subset. The Trinity College Dublin Problem Corner printed the same question as Set 15, Question 2, dated 18 July 2012. Taras Banakh and Alex Ravsky cite Aryabhata and formulate it as Problem 6. Lev, Nagy and Pach proved existence of a nonempty zero-sum subset without a size bound in 2021. TrureTuring contributors formalized a counterexample with least zero-sum size eleven.",
-        "revision": "eaea3da5babf3cd31ad8a8ce0a755923b1b43235",
-        "sha256": "b934445f86dd4909ed9331a5be7d79cc4e4ef1416abbc0a75694375e6e884316"
+        "prior_credit": "Aryabhata reposted the question on Mathematics Stack Exchange in August 2010 and mentioned an unidentified earlier source. Revision 2 explicitly requires a nonempty subset. The Trinity College Dublin Problem Corner printed the same question as Set 15, Question 2, dated 18 July 2012. Taras Banakh and Alex Ravsky cite Aryabhata and formulate it as Problem 6. Lev, Nagy and Pach proved existence of a nonempty zero-sum subset without a size bound in 2021. TrureTuring contributors formalized a counterexample with least zero-sum size eleven. The first proposer and date of proposal remain unverified.",
+        "revision": "df4b9f6034eb1908a83e3db6800ccae0f77e01dd",
+        "sha256": "fbbc7b158f1dca35f5ea5d8d6b1b17bbc14ed3ccab5e7f8a319787c1381e6f3d"
       },
       "state": "preparing",
       "target_digest": "435e7c7275a5848fe3197fde0b410952aee5f0aef39e214245c5eebd6cab61f3"
